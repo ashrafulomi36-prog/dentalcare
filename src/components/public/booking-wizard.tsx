@@ -50,7 +50,11 @@ export function BookingWizard({ chambers, bookingEnabled = true, prefill, signed
   const visibleSteps = hasSlots ? steps : steps.filter((s) => s !== "Time");
   const current = steps[step];
 
-  useEffect(() => { topRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [step]);
+  const firstRender = useRef(true);
+useEffect(() => {
+  if (firstRender.current) { firstRender.current = false; return; }
+  topRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}, [step]);
 
   async function pickChamber(c: ChamberLite) {
     setChamber(c); setDate(null); setSlot(null); setDates(null); setError(null); setStep(1);
