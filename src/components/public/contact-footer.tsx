@@ -42,7 +42,6 @@ export function Footer({ s }: { s: DoctorSettings }) {
           <Link href="/privacy" className="hover:text-white">Privacy policy</Link>
           <Link href="/terms" className="hover:text-white">Terms</Link>
           <Link href="/login" className="hover:text-white">Patient login</Link>
-          <Link href="/doctor/login" className="hover:text-white">Doctor</Link>
         </nav>
         <p className="text-xs">© {new Date().getFullYear()} {s.clinic_name}. All rights reserved.</p>
       </div>
